@@ -1,8 +1,8 @@
-<a href="https://crawlcove.com/download?utm_source=github&utm_medium=readme&utm_campaign=seo-crawl-export-spec"><img src="https://raw.githubusercontent.com/CrawlCove/.github/main/banners/seo-crawl-export-spec.svg" width="1200" alt="seo-crawl-export-spec: An open format for site crawl data: JSON Schema and CSV column reference, with a real sample export and a validator script." /></a>
+<a href="https://crawlcove.com/download?utm_source=github&utm_medium=referral&utm_campaign=seo-crawl-export-spec"><img src="https://raw.githubusercontent.com/CrawlCove/.github/main/banners/seo-crawl-export-spec.svg" width="1200" alt="seo-crawl-export-spec: An open format for site crawl data: JSON Schema and CSV column reference, with a real sample export and a validator script." /></a>
 
 # seo-crawl-export-spec
 
-An **open SEO crawl export format**: the JSON Schema and CSV column reference for [Crawl Cove](https://crawlcove.com/?utm_source=github&utm_medium=seo-crawl-export-spec)'s site crawl export. Validate an export, script against it, or build an integration on top of it without reverse-engineering the file.
+An **open SEO crawl export format**: the JSON Schema and CSV column reference for [Crawl Cove](https://crawlcove.com/?utm_source=github&utm_medium=referral&utm_campaign=seo-crawl-export-spec)'s site crawl export. Validate an export, script against it, or build an integration on top of it without reverse-engineering the file.
 
 ## What's here
 
@@ -40,9 +40,9 @@ validate(myExport) // false + validate.errors on mismatch
 
 ## Works with CrawlCove
 
-This is the export format produced by [Crawl Cove](https://crawlcove.com/?utm_source=github&utm_medium=seo-crawl-export-spec), the desktop SEO crawler. Run a crawl, export the Reports page to JSON or CSV, and validate it here, or build against the schema directly if you're consuming exports programmatically.
+This is the export format produced by [Crawl Cove](https://crawlcove.com/?utm_source=github&utm_medium=referral&utm_campaign=seo-crawl-export-spec), the desktop SEO crawler. Run a crawl, export the Reports page to JSON or CSV, and validate it here, or build against the schema directly if you're consuming exports programmatically.
 
-This repo has its own page on crawlcove.com: [Crawl Cove export spec](https://crawlcove.com/open-source/crawlcove-export-spec?utm_source=github&utm_medium=seo-crawl-export-spec), with the post on the crawl export format at [https://crawlcove.com/blog/seo-crawl-export-format](https://crawlcove.com/blog/seo-crawl-export-format?utm_source=github&utm_medium=seo-crawl-export-spec).
+This repo has its own page on crawlcove.com: [Crawl Cove export spec](https://crawlcove.com/open-source/crawlcove-export-spec?utm_source=github&utm_medium=referral&utm_campaign=seo-crawl-export-spec), with the post on the crawl export format at [https://crawlcove.com/blog/seo-crawl-export-format](https://crawlcove.com/blog/seo-crawl-export-format?utm_source=github&utm_medium=referral&utm_campaign=seo-crawl-export-spec).
 
 ## Related tools
 
