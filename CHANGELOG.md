@@ -1,5 +1,20 @@
 # Changelog
 
+## Unreleased: CSV column 39 for app v1.3.22 (docs only)
+
+The JSON export is unchanged (`schemaVersion` stays `1.0.0`).
+
+- `docs/csv-columns.md` lists column 39, `In sitemap` (`yes`, `no`, or empty
+  when the crawl read no sitemap or did not finish reading it), added at the
+  end of the fixed columns. The optional blocks (Find text, Extract, Search
+  Console) now start after it, so read them by header name.
+
+## 2026-12-05: optional CSV column blocks for app v1.3.20 (docs only)
+
+- `docs/csv-columns.md` documents the columns some crawls add after the fixed
+  ones: `Contains "<phrase>"` per Find text phrase, `Extract "<selector>"` per
+  extractor, and five Search Console columns over 28 days (since v1.3.20).
+
 ## 2026-11-20: CSV column 38 for app v1.3.18 (docs only)
 
 The JSON export is unchanged (`schemaVersion` stays `1.0.0`).

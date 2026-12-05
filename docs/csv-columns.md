@@ -3,9 +3,9 @@
 The Crawl Cove desktop app's Reports page can also export the full crawl as
 CSV (RFC 4180: comma-separated, `\r\n` line endings, UTF-8 with a BOM so Excel
 opens it correctly). It contains the same page set as the
-[JSON export](../schema/crawl-export.schema.json), every JSON field, and nine
+[JSON export](../schema/crawl-export.schema.json), every JSON field, and ten
 CSV-only columns (marked below). This is the order the app writes from
-v1.3.18 (38 columns):
+v1.3.22 (39 columns):
 
 **Read columns by header name, not by position.** Column 27 (`Schema types`)
 was inserted mid-row in app v1.3.14, which moved `hreflang count`,
@@ -52,10 +52,12 @@ new columns are only added at the end; see [versioning.md](versioning.md).
 | 36 | `Googlebot meta` | string | CSV only, since v1.3.16. Raw `<meta name="googlebot">` content. Empty if absent. |
 | 37 | `Fetched at` | string | CSV only, since v1.3.16. When the crawler fetched the page, ISO 8601 in UTC (`2026-11-13T02:27:26.595Z`). Empty if not recorded. |
 | 38 | `Redirect statuses` | string | CSV only, since v1.3.18. The status code of each redirect hop, in order, joined with `; ` (`301`, `301; 302`). Empty when the URL did not redirect. With `Final URL`, `Status` and `Redirect hops` it is a redirect check for a site move: crawl the old URLs as a list and read one row per URL. |
-## Optional columns after column 38
+| 39 | `In sitemap` | string | CSV only, since v1.3.22. `yes` when the XML sitemap the crawl read lists this URL, `no` when it does not. Empty when the crawl read no sitemap, or when it stopped reading sitemap files before the last one and the URL was not in the files it read. The URL itself is matched, not where it redirects; host case and a trailing slash are ignored, the scheme and the query string are not. |
+## Optional columns after column 39
 
-Some crawls add columns after `Redirect statuses`, always in this order, so
-column 38 and everything before it never move. Read these by header name.
+Some crawls add columns after `In sitemap`, always in this order, so
+column 39 and everything before it never move (before v1.3.22 they followed
+`Redirect statuses`, column 38). Read these by header name.
 
 1. **Find text on pages**, one per phrase set on the crawl: `Contains "<phrase>"`,
    the number of times the phrase appears in the page's visible text. Empty when
