@@ -3,9 +3,9 @@
 The Crawl Cove desktop app's Reports page can also export the full crawl as
 CSV (RFC 4180: comma-separated, `\r\n` line endings, UTF-8 with a BOM so Excel
 opens it correctly). It contains the same page set as the
-[JSON export](../schema/crawl-export.schema.json), every JSON field, and ten
+[JSON export](../schema/crawl-export.schema.json), every JSON field, and twelve
 CSV-only columns (marked below). This is the order the app writes from
-v1.3.22 (39 columns):
+v1.3.23 (41 columns):
 
 **Read columns by header name, not by position.** Column 27 (`Schema types`)
 was inserted mid-row in app v1.3.14, which moved `hreflang count`,
@@ -53,11 +53,13 @@ new columns are only added at the end; see [versioning.md](versioning.md).
 | 37 | `Fetched at` | string | CSV only, since v1.3.16. When the crawler fetched the page, ISO 8601 in UTC (`2026-11-13T02:27:26.595Z`). Empty if not recorded. |
 | 38 | `Redirect statuses` | string | CSV only, since v1.3.18. The status code of each redirect hop, in order, joined with `; ` (`301`, `301; 302`). Empty when the URL did not redirect. With `Final URL`, `Status` and `Redirect hops` it is a redirect check for a site move: crawl the old URLs as a list and read one row per URL. |
 | 39 | `In sitemap` | string | CSV only, since v1.3.22. `yes` when the XML sitemap the crawl read lists this URL, `no` when it does not. Empty when the crawl read no sitemap, or when it stopped reading sitemap files before the last one and the URL was not in the files it read. The URL itself is matched, not where it redirects; host case and a trailing slash are ignored, the scheme and the query string are not. |
-## Optional columns after column 39
+| 40 | `H1` | string | CSV only, since v1.3.23. Text of the page's first `<h1>`, whitespace collapsed to single spaces. Empty when the page has no `<h1>` (then `H1 count` is 0) or the row is not an HTML page. Sort or count this column to find missing and repeated H1s. |
+| 41 | `Second H1` | string | CSV only, since v1.3.23. Text of the page's second `<h1>`, same rules. Empty when the page has fewer than two. |
+## Optional columns after column 41
 
-Some crawls add columns after `In sitemap`, always in this order, so
-column 39 and everything before it never move (before v1.3.22 they followed
-`Redirect statuses`, column 38). Read these by header name.
+Some crawls add columns after `Second H1`, always in this order, so
+column 41 and everything before it never move (they followed `In sitemap`,
+column 39, in v1.3.22, and `Redirect statuses`, column 38, before that). Read these by header name.
 
 1. **Find text on pages**, one per phrase set on the crawl: `Contains "<phrase>"`,
    the number of times the phrase appears in the page's visible text. Empty when
